@@ -54,4 +54,16 @@ public class Match {
     public Integer getAwayGoals() {
         return awayGoals;
     }
+    public boolean hasStarted() {
+        return !kickoff.isAfter(Instant.now());
+    }
+
+    public boolean hasResult() {
+        return homeGoals != null && awayGoals != null;
+    }
+
+    public void setResult(int homeGoals, int awayGoals) {
+        this.homeGoals = homeGoals;
+        this.awayGoals = awayGoals;
+    }
 }

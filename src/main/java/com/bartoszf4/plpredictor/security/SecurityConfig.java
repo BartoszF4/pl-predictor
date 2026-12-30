@@ -27,6 +27,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/matches").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/matches").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/matches/*/result").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/leaderboard").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())

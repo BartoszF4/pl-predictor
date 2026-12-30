@@ -2,12 +2,8 @@ package com.bartoszf4.plpredictor.match;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -32,6 +28,16 @@ public class MatchController {
     @ResponseStatus(HttpStatus.CREATED)
     public MatchResponse create(@Valid @RequestBody CreateMatchRequest request) {
         Match match = new Match(request.homeTeam(), request.awayTeam(), request.kickoff());
+        return MatchResponse.from(repository.save(match));
+    }
+    @PutMapping("/{id}/result")
+    public MatchResponse setResult(@PathVariable Long id, @Valid @RequestBody ResultRequest request) {
+        Match match = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Match not found"));
+        if (!match.hasStarted()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Match has not started yet");
+        }
+        match.setResult(request.homeGoals(), request.awayGoals());
         return MatchResponse.from(repository.save(match));
     }
 }
