@@ -15,6 +15,7 @@ public class Match {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private Long externalId;
 
     private String homeTeam;
     private String awayTeam;
@@ -65,5 +66,16 @@ public class Match {
     public void setResult(int homeGoals, int awayGoals) {
         this.homeGoals = homeGoals;
         this.awayGoals = awayGoals;
+    }
+    public Long getExternalId() {
+        return externalId;
+    }
+
+    public void linkTo(Long externalId) {
+        this.externalId = externalId;
+    }
+
+    public void reschedule(Instant kickoff) {
+        this.kickoff = kickoff;
     }
 }

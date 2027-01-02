@@ -1,0 +1,1 @@
+ALTER TABLE matches ADD COLUMN external_id BIGINT UNIQUE;
