@@ -14,4 +14,7 @@ public interface PredictionRepository extends JpaRepository<Prediction, Long> {
 
     @Query("select p from Prediction p join fetch p.user join fetch p.match")
     List<Prediction> findAllWithUserAndMatch();
+
+    @Query("select p from Prediction p join fetch p.match where p.user.username = :username")
+    List<Prediction> findAllByUsername(String username);
 }

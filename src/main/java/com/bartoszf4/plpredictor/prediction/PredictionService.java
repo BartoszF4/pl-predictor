@@ -62,4 +62,9 @@ public class PredictionService {
                 new Score(prediction.getHomeGoals(), prediction.getAwayGoals()),
                 new Score(match.getHomeGoals(), match.getAwayGoals()));
     }
+    public List<MyPrediction> findByUsername(String username) {
+        return predictions.findAllByUsername(username).stream()
+                .map(p -> new MyPrediction(p.getMatch().getId(), p.getHomeGoals(), p.getAwayGoals()))
+                .toList();
+    }
 }

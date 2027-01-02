@@ -34,4 +34,8 @@ public class PredictionController {
     public List<LeaderboardEntry> leaderboard() {
         return service.leaderboard();
     }
+    @GetMapping("/predictions/me")
+    public List<MyPrediction> mine(Principal principal) {
+        return service.findByUsername(principal.getName());
+    }
 }

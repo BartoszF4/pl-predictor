@@ -1,0 +1,200 @@
+:root {
+    --purple: #37003c;
+    --ink: #1b1520;
+    --muted: #6b6470;
+    --line: #dcd7df;
+    --paper: #ffffff;
+    --highlight: #00ff85;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Barlow, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: var(--purple);
+    color: var(--paper);
+    border-bottom: 4px solid var(--highlight);
+}
+
+header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+}
+
+h1, h2, h3, .team {
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+h2 {
+    margin: 32px 0 4px;
+    font-size: 1.6rem;
+}
+
+h3 {
+    margin: 24px 0 0;
+    padding-bottom: 6px;
+    font-size: 1.1rem;
+    color: var(--purple);
+    border-bottom: 2px solid var(--purple);
+}
+
+.hint, time {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+input, button {
+    font: inherit;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+button {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: var(--paper);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: var(--paper);
+    color: var(--purple);
+}
+
+input:focus-visible, button:focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 1px;
+}
+
+#auth-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+#auth-form[hidden] {
+    display: none;
+}
+
+#message:not(:empty) {
+    padding: 10px 12px;
+    border-left: 4px solid var(--purple);
+    background: #f5f1f6;
+}
+
+.fixture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.team {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.home {
+    text-align: right;
+}
+
+.centre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.score {
+    display: flex;
+    gap: 6px;
+}
+
+.score input {
+    width: 48px;
+    padding: 6px 0;
+    text-align: center;
+    font: 700 1.4rem "Barlow Condensed", system-ui, sans-serif;
+    appearance: textfield;
+}
+
+.score input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.centre button {
+    padding: 4px 16px;
+    font-size: 0.9rem;
+}
+
+table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+th, td {
+    padding: 10px 6px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+th:last-child, td:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+td[colspan] {
+    text-align: left;
+    font-weight: 400;
+}
+
+@media (max-width: 720px) {
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .team {
+        font-size: 1.1rem;
+    }
+}
